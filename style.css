@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 10%, #764ba2 90%);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.calculator {
+    background: #2c3e50;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    width: 100;
+    max-width: 400px;
+    border: 2px solid #34495e;
+}
+
+.display {
+    width: 100%;
+    height: 80px;
+    background: #0f0f23;
+    border: 2px solid #16213e;
+    border-radius: 12px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #00ff88;
+    text-align: right;
+    padding: 0 20px;
+    margin-bottom: 20px;
+    outline: none;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 2px;
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.display:focus {
+    border-color: #00ff88;
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba (0, 255, 136, 0.1);
+}
+
+.buttons{
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.scientific_buttons{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.btn{
+    height: 60px;
+    background: linear-gradient(145deg, #2a2a5a, #1e1e40);
+    border: 2px solid #16213e;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover{
+    background: linear-gradient(145deg, #3a3a6a, #2e2e50);
+    border: #00ff88;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 136, 0.1);
+}
+
+.btn:active{
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/*Number Buttons*/
+.btn[data-value="0"],
+.btn[data-value="1"],
+.btn[data-value="2"],
+.btn[data-value="3"],
+.btn[data-value="4"],
+.btn[data-value="5"],
+.btn[data-value="6"],
+.btn[data-value="7"],
+.btn[data-value="8"],
+.btn[data-value="9"],
+.btn[data-value="."]{
+    background: linear-gradient(145deg, #4a4a7a, #3e3e64);
+    color: #ffffff;
+}
+
+.btn[data-value="0"]:hover,
+.btn[data-value="1"]:hover,
+.btn[data-value="2"]:hover,
+.btn[data-value="3"]:hover,
+.btn[data-value="4"]:hover,
+.btn[data-value="5"]:hover,
+.btn[data-value="6"]:hover,
+.btn[data-value="7"]:hover,
+.btn[data-value="8"]:hover,
+.btn[data-value="9"]:hover,
+.btn[data-value="."]:hover{
+    background: linear-gradient(145deg, #5a5a8a, #4e4e74);
+}
+
+/*Operator Buttons*/
+.btn[data-value="+"],
+.btn[data-value="-"],
+.btn[data-value="*"],
+.btn[data-value="/"],
+.btn[data-value="^"],
+.btn[data-value="√"],
+.btn[data-value="%"]{
+    background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+    color: #ffffff;
+}
+
+.btn[data-value="+"]:hover,
+.btn[data-value="-"]:hover,
+.btn[data-value="*"]:hover,
+.btn[data-value="/"]:hover,
+.btn[data-value="^"]:hover,
+.btn[data-value="√"]:hover,
+.btn[data-value="%"]:hover{
+    background: linear-gradient(145deg, #ff7b7b, #fe6a62);
+}
+
+/*Function Buttons*/
+.btn[data-value="sin("],
+.btn[data-value="cos("],
+.btn[data-value="tan("],
+.btn[data-value="log"],
+.btn[data-value="ln"],
+.btn[data-value="exp("] {
+    background: linear-gradient(145deg, #4ecdc4 #44a08d);
+    color: #ffffff;
+    font-size: 1.2rem;
+}
+
+.btn[data-value="sin("]:hover,
+.btn[data-value="cos("]:hover,
+.btn[data-value="tan("]:hover,
+.btn[data-value="log"]:hover,
+.btn[data-value="ln"]:hover,
+.btn[data-value="exp("]:hover {
+    background: linear-gradient(145deg, #5eddd4, #54b09d);
+}
+
+/*Special Buttons*/
+.btn[data-value="AC"] {
+    background: linear-gradient(145deg, #ff4757, #ff3742);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.btn[data-value="AC"]:hover{
+    background: linear-gradient(145deg, #ff5767, #ff4752);
+}
+
+.btn[data-value="Del"] {
+    background: linear-gradient(145deg, #ffa502, #ff9500);
+    color: #ffffff;
+}
+
+.btn[data-value="Del"]:hover{
+    background: linear-gradient(145deg, #ffb512, #ffa500);
+}
+
+#equals {
+    background: linear-gradient(145deg, #00ff88, #00cc6a);
+    color: #0f0f23;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+#equals:hover {
+    background: linear-gradient(145deg, #10ff98, #10dc7a);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 255, 136, 0.3);
+}
+
+/*Constants*/
+.btn[data-value="π"],
+.btn[data-value="e"] {
+    background: linear-gradient(145deg, #a29bfe, #6c5ce7);
+    color: #ffffff;
+}
+
+.btn[data-value="π"]:hover,
+.btn[data-value="e"]:hover {
+    background: linear-gradient(145deg, #b2abfe, #7c6ce7);
+}
+
+/*Mode Buttons*/
+.btn[data-value="rad"],
+.btn[data-value="deg"] {
+    background: linear-gradient(145deg, #fd79a8, #e84393);
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.btn[data-value="rad"]:hover,
+.btn[data-value="deg"]:hover {
+    background: linear-gradient(145deg, #fd89b8, #e853a3);
+}
+
+/*Design*/
+@media (max-width: 600px) {
+    .calculator{
+        padding: 15px;
+        margin: 10px;
+    }
+
+    .display{
+        height: 60px;
+        font-size: 2rem;
+        padding: 0 15px;
+    }
+
+    .btn{
+        height: 50px;
+        font-size: 1rem; 
+    }
+
+    .buttons{
+        gap: 8px
+    }
+
+    .scientific_buttons{
+        gap: 8px;
+    }
+
+    #equals {
+        font-size: 1.2rem;
+    }
+}
+
+@media(max-width: 400px){
+    .display{
+        font-size: 1.5rem;
+    }
+
+    .btn{
+        height: 45px;
+        font-size: 0.9rem;
+    }
+
+    .btn[data-value="sin("],
+    .btn[data-value="cos("],
+    .btn[data-value="tan("],
+    .btn[data-value="log"],
+    .btn[data-value="ln"],
+    .btn[data-value="exp("]{
+        font-size: 0.8rem;
+    }
+}
